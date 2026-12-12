@@ -1,0 +1,161 @@
+Build the complete working MVP of Smart Agriculture & Food Security, module_id "agriculture", for our university Smart City project near Hebron, Palestine. Work in this repository now. Deliver one runnable app in this run, covering Task 1 and all Agriculture responsibilities in both integration phases. Do not pause at a plan, scaffold or milestone. Make reasonable local decisions, implement, run, test, fix and report. Treat functional correctness, exceptional frontend craft and ease of use as equally required. Deliver the smallest complete implementation that meets all three. Keep Codex usage efficient. If an existing MVP is present, redesign it in place, preserve working APIs, data and behavior, and complete only the missing pieces. Do not build a parallel demo or discard prior work.
+
+SCOPE AND WORKING METHOD
+
+- Respect repository instructions, inspect the existing app briefly, preserve unrelated work and reuse the stack if viable. If empty, use a single Python FastAPI app, Pydantic, SQLite, modular HTML/CSS/JS served by FastAPI, and pytest. One process, one local start command, automatic idempotent seed on first run. Support Windows. Prefer simple functions and typed records over frameworks.
+- This brief includes the Agriculture slice of Integration Pack 3.0 and the proposal. Paths in this brief are relative to this prompt file. Build in the project root, keeping the reference folder separate. If supplied, sources/ contains the four original PDFs. Consult only the relevant pages if needed. For wire details 01_Shared_Technical_Reference.pdf §§2–6 overrides everything else. Use 08_Agriculture.pdf for scope, 00_Student_Integration_Guide_EN.pdf for handover, and the proposal for product behavior. The V8 HTML illustrates behavior only. No need to load its entire source, other sector guides or course notes. Missing attachments must not block implementation.
+- Work solo. Avoid lengthy planning, repeated file dumps, unrelated refactors, paid APIs, LLM calls, model training, Docker, extra services, auth screens and building the central city platform. Do not spend tokens printing source code back to me. Use short targeted checks during development and a final full test run. Skip unrequested features. Preserve the visual review and every required workflow. Do not downgrade the interface to save tokens.
+- Use synthetic data only. Show "Simulation" and the active Hub mode. No physical actions. Farmers review plans manually. Separate local simulation success from partner verification. Never claim production accuracy or live partner success without evidence.
+
+WHAT I WANT TO DEMONSTRATE
+
+Open the app, select a farm, change its soil moisture, run analysis, and see the change propagate from validation through stress, yield, irrigation and delivery. Inspect the actual messages, approve a valid plan, then change the allocation or close a road and see the plan and approval update. A new input must change computed outputs. No scripted results keyed by scenario name, animated fake logs, inert buttons or hardcoded dashboard totals.
+
+Build a polished responsive English dashboard. Show farms, crop conditions, dated readings with units, risk alerts, harvest kg and time window, requested vs available water and power, decision reasons, delivery ETA and residue status. Use an interactive farm/market map with selectable points, status, source, freshness, actual route geometry and closure updates. Follow the map design brief below. It must work without map keys or network tiles. Provide a compact activity view with five agent states, handoffs, task progression, timestamp, source/target, correlation filter and expandable JSON. Polling is fine. Show errors, missing data, pending tasks and no-route states clearly.
+
+Seed a few synthetic Hebron-area farms with different crops, areas, soil/weather readings and history. Provide editable readings and a small validated CSV import with a sample CSV and row errors. Persist readings, runs, alerts, forecasts, versioned plans, decisions, tasks, messages and trace in SQLite. Refresh and restart must retain history and approvals. Allow rerunning scenarios with isolated inputs and resetting demo fixtures without deleting unrelated data.
+
+PRODUCT DESIGN BRIEF — REQUIRED FOR ACCEPTANCE
+
+Design for a farmer opening the app between tasks and a course evaluator following the five agents. The farmer must understand the selected field, its most important change, and the next safe action within five seconds. The evaluator should reach the evidence for that decision in one click without burdening the farmer with technical fields. Create one cohesive product. Its signature is a precisely drawn Hebron farm map paired with a calm editorial decision panel.
+
+Visual identity
+- Inspect brand/palette.webp and brand/typography.webp once if present. They are style references. Do not display these sheets, reproduce their layout, borrow the academy name or imply sponsorship. Use "Smart Agriculture" as the wordmark and "Smart City · Hebron" for context. Create a compact original SVG mark from three parallel curved field rows and a gold sun. Repeat the row motif only in the map. No generic leaf emoji, AI sparkle or stock photography.
+- Define shared CSS tokens. Primary blue #1C84DD for route strokes, selected controls, data accents and highlights. Primary gold #F3B444 for the selected field, a restrained attention accent and the single key decision action on navy. Supporting navy #0D3B66 for typography, the decision panel and high-contrast actions. Mist #D9E1E0 for fine dividers and subtle surface tints. Sand #EFE1C4 for map parcels and quiet warm highlights. Use white panels on a near-white cool canvas such as #F6F8F9. Keep plenty of uncolored space. Reserve muted green and deep red for meaningful safe and blocked states with icons and text. Avoid generic green farm branding.
+- Protect contrast. Navy text on gold, white on navy. Use a deeper accessible blue such as #105E9E for small blue text on white or white-label blue buttons. No white body text on bright gold or bright brand blue. Verify WCAG AA contrast for actual rendered combinations.
+- Use Montserrat (the English family shown in the reference) at 400/500/600/700. The Arabic reference is labelled Montaser Arabic. Ship a complete English interface by default. If Arabic is already supported, finish RTL, mirror layout and keep numbers, units and IDs readable. Use Montaser Arabic if licensed files exist or a legible Arabic fallback such as Tahoma. Bundle permitted local fonts when available, with system fallbacks. Do not depend on external font calls or invent a language switch.
+- Heading 28–32px semibold, panel titles 18–20px, key number 44–52px with smaller aligned unit, body 15–16px, metadata 13–14px. Tabular numerals for measurements. Short sentence-case labels, readable line height, consistent left alignment. One family of 18–22px outline SVG icons with consistent stroke. Use a 4/8px spacing scale, 20–24px gaps, 24–32px panel padding and 14–18px radii. Use one fine border or soft elevation. Avoid nested cards, gradients, heavy shadows, glass effects, pill-shaped everything, decorative gauges, giant banners and repeated metrics.
+
+Navigation and hierarchy
+Use a slim white top bar around 68px tall. Left brand, center four destinations "Overview", "Plans", "Agents", "Scenarios", right a quiet "Simulation · Mock Hub" indicator reflecting actual state. Mark current destination with typography and a blue rule. Real mode still uses simulated data. Avoid a second sidebar, welcome screen, search bar, profile avatar and decorative controls. Preserve farm, run and filters across navigation and back. Do not mix the selected farm's results with another farm's readings.
+
+01  Overview — first impression
+- Use a centered content width of about 1280px at 1440px, with 24–40px outer gutters on laptops. One compact header row contains the selected farm name as a discoverable switcher, crop, locality and last reading time. An outlined "Update readings" action opens the editor. Put CSV import and sample download there.
+- The main composition uses one aligned 7-to-5 split with a 20–24px gap. Left is the interactive field map. Right is a deep navy decision panel with generous breathing room. Aim for 340–400px on desktop, allow content growth. At 1366×768 show the farm, map, decision, primary action and a glimpse of the next data section before scrolling.
+- In initial mock mode seed a real reproducible run with an interesting pending irrigation review. On later loads restore saved state. Never fabricate a run in real mode. The panel shows one highest-priority issue, one sentence of context, one prominent meaningful quantity when supported, one key action, and one quiet "View agent trace" link. Example for valid constrained inputs only:
+  "Irrigation review"      "Awaiting approval"
+  "8 m³"
+  "The crop needs 12 m³. The current water allocation covers 8 m³."
+  "Pump capacity 5 kW · Required 4 kW"
+  [Review irrigation]      View agent trace
+- Generate all copy from the current decision. With unsafe water, replace the number and approval action with "Irrigation on hold", the reason, and "Review water data". If readings are missing, offer "Update readings". For a changed plan explain what invalidated approval. For a healthy farm with no actions due, show the next useful observation. Never show stale amounts as current, missing values as zero, a fake countdown, or fake live data.
+- Under the split, use a single light strip with three or four aligned facts such as moisture, plant stress and forecast yield with harvest window. Label units, time range and comparison baseline. Use a small inline trend only when there are multiple actual dated readings. One compact list of remaining alerts or pending reviews follows. Keep the full history, task feed, IDs, scenario tools and raw JSON off this first screen.
+
+The signature map
+Draw a refined local SVG or equivalent coordinate-driven map, fully usable offline. Project farm/market points, route vertices and closure geometry through the same transform, north up with aspect ratio preserved. Use subtly patterned terraced parcels, sand and mist land shapes, thin white roads with muted edges, restrained place labels, a blue route with a white casing, a distinctive selected farm marker with gold ring, and a separate market symbol. Fit actual points and route inside padded bounds. Avoid label collisions and implausible disconnected route lines. Keep decorative land textures distinct from actual route data. Show "Schematic · simulated", source and freshness. Add a small accessible legend and functional fit/zoom controls if needed. Point selection updates the shared farm context. Show latest ETA on the route when valid, remove or visibly invalidate a closed route, and provide text equivalents. Do not use a blank tile grid, static map screenshot or arbitrary polyline as the actual route.
+
+02  Plans — review and decide
+Show a readable queue grouped by action needed, with irrigation, harvest/delivery and residue proposals. Selecting a row or "Review irrigation" opens the same focused review drawer with current inputs, proposed amount/window, reasons, constraints, expiry and consequences. Show available vs required quantities on one scale with labels. Reveal history or calculations on demand. Keep one clear primary confirmation and a quiet Reject action. State that this records a simulated approval. Disable repeated submissions. If the version changed, explain the difference and require fresh review. Show the saved outcome visibly after closing the drawer.
+
+03  Agents — explain the decision
+Open the exact correlated run from Overview. Show a short plain-language outcome first, then five named agent steps and actual handoffs, preserving the A2/A3 branches. Use an ordered timeline or restrained flow diagram with readable summaries. Each step expands to inputs, calculation, output and consumed/sent messages. Put external partner, timestamps, request/ACK/result state, errors, correlation filters, copy JSON and trace export here. Keep raw payloads collapsed, wrap long IDs, and never animate imaginary work. A fast completed run should still be inspectable.
+
+04  Scenarios — easy presentation
+Offer the six named presets with human-readable titles, one-line purposes and a typical/adverse case selector. Show the selected scenario's editable inputs, one "Run scenario" action and a compact before/after summary of computed changes. Include direct links to the resulting decision, route or trace. Make it easy to demonstrate an allocation drop, expiry, closure/reopening or unsafe water after approval without editing code. Isolate demo data. Guard reset, disable mock injection in real mode and never send scenario test traffic to an unconfigured partner.
+
+Interaction quality
+- Use a single editor for readings with units, initial values, inline validation and "Save & analyze". Return to the changed decision with a short explanation. Keep unsaved edits intact on errors. Update the UI without full reloads or focus jumps. Polling must never overwrite edits, close drawers, reset scrolling or replay animations.
+- Use short contextual loading, empty, stale, offline, rejected, timeout and retry states. Prefer specific recovery text such as "Power data expired. Refresh capacity before approving." Only offer actions that work. Keep critical messages visible. Use subtle 140–200ms transitions and respect reduced motion.
+- At tablet widths adapt the split when space permits. On phones show decision first, then map, metrics and alerts. Four accessible nav items can move to the bottom with safe-area padding. Stack plans into labelled rows and use full-screen review sheets. No cramped desktop tables, clipped buttons or page-level horizontal scroll. Touch targets at least 44px, visible keyboard focus, semantic headings and labels, Escape and focus return for drawers, announced status changes and text alternatives for all charts and map actions. No hover-only information.
+- Implement reusable design tokens and components for shell, controls, status, metric, map marker, review drawer and async feedback. Put computation on the server and keep the UI driven by those results. Prioritize precise typography, whitespace, aligned baselines and the real user flow over extra pages, icon packs or animation libraries.
+
+FIVE WORKING AGENTS
+
+Use five distinct testable modules or functions with typed inputs, outputs and meaningful decisions. Implement the proposal's explainable rule-based scoring, prediction and planning. Document the simple formulas and units. These are heuristic agents using simulated inputs. Use this real data flow, including the branches:
+A1 -> A2
+A2 -> A3 and A4
+A3 -> A4 and A5
+A4 -> A5
+Then farmer review. Pass actual results to downstream agents and recalculate affected outputs when events or task results arrive.
+
+A1 Crop Monitoring validates farm, crop, soil moisture, temperature, humidity, rain, timestamps and ranges. Flag missing, invalid or stale readings explicitly. Never substitute zero for unknown.
+A2 Plant Health computes explainable stress severity and possible disease risk with reasons, reliability and early alerts. Distinguish water stress from other risks and unreliable input. Do not diagnose disease.
+A3 Yield Prediction uses crop baseline, planted area, planting date, maturity and stress to estimate kg, change from baseline and harvest window. Withhold unsupported forecasts. Send only synthetic aggregated zone forecasts to Education, labelled data_kind="forecast", with real input provenance.
+A4 Resource Planning estimates irrigation demand in m³ and pump/cooling power need in kW. Show estimated kWh separately if calculated. Combine the matching W3 allocation and assessment with independent E1 supply and E5 capacity. Assessments are advisory. Match zone, facility, asset, source, time window and validity. Re-evaluate on updates or expiry. Never let an old positive result override a newer restriction.
+- Unsafe, unknown, absent, expired or null water, invalid readings or conflicting evidence -> hold, omit recommended_m3. Show a useful reason.
+- Known safe water with missing, expired, unavailable or insufficient power -> water_only with bounded recommended_m3, or hold if unsafe. No powered approval.
+- Fresh safe water and adequate valid power -> recommended, reason_code="OK", recommended_m3 capped by actual need and all applicable limits. Handle no demand sensibly. Publish the actual decision to platform, including holds and the input references.
+A5 Harvest and Distribution uses A3 and A4 outputs to update harvest timing, collection, market delivery and a sorted organic residue proposal. Request a delivery route, render valid geometry/ETA, invalidate stale plans and replan on a higher road_state_version, respecting active closures and reopening. Ignore old/equal road updates. NO_ROUTE blocks delivery. Submit organic pickup only once per approved request. Show accepted weight/window or rejection. No processing or energy production claims.
+
+Keep approvals separate from recommendations. Provide Approve and Reject for irrigation, delivery and pickup where applicable. Persist an approval_ref bound to the current action and plan version. Recheck validity on approval and invalidate affected approvals on changed evidence, route or expiry. Never auto-approve.
+
+INTEGRATION
+
+Implement a single adapter boundary with HUB_MODE=mock by default and HUB_MODE=real for Management's test Hub. Both modes use the same validated envelopes, handlers, persistence, task lifecycle and UI. In mock mode use lightweight in-process fixture responders for partner behavior only. Make them compute responses from input and fixture state. Simulate ACKs, results, failures and incoming events through the adapter. In real mode implement actual REST/JSON registration, posting and polling. Use configured enabled contracts/directions, HUB_URL and HUB_API_KEY from .env on the server only. Never silently substitute mock results in real mode. Missing configuration or disabled service -> visible unavailable state, no unauthorized sends. No shared DB, private cross-team APIs, invented Hub endpoints, or direct R13, R27 or R17 messages. The Management team owns the Hub, global dashboard, map and registry. Offer local read-only GeoJSON for farm locations and expose alerts through local API and valid activity summaries.
+
+Implement only the following Agriculture contracts. The labels are shorthand, use full wire IDs on messages. Check partner IDs against the supplied registry when available.
+
+A1 agriculture.crop-monitoring
+A2 agriculture.plant-health
+A3 agriculture.yield-prediction
+A4 agriculture.resource-planning
+A5 agriculture.harvest-distribution
+W3 water.distribution-load
+E1 energy.energy-monitoring
+E5 energy.energy-optimization
+T2 transportation.road-status
+T5 transportation.transportation-coordination
+ED1 education.city-data
+B5 waste.coordination
+
+R07 A5 -> T5 TASK transportation.route.plan
+Required: origin:Point; destination:Point; mode:str; purpose:str. Optional: stops:Stop[]; avoid_segment_ids:str[]; vehicle_capacity_kg:num. Completed result: route_id:str; geometry:LineString; eta_s:int; road_state_version:int; valid_until:time. Optional result: ordered_stop_ids:str[].
+
+R07 T2 -> A5 EVENT transportation.road.closed
+Required: segment_id:str; effective_from:time; road_state_version:int; approval_ref:str; effective_until:time. Optional: geometry:LineString; evidence_ref:str.
+
+R07 T2 -> A5 EVENT transportation.road.reopened
+Required: segment_id:str; effective_from:time; road_state_version:int; approval_ref:str. Optional: geometry:LineString; evidence_ref:str.
+
+R18 E1 -> A4 EVENT energy.supply.status
+Required: facility_id:str; supply_state:str; backup_state:str; available_kw:num_or_null; observed_at:time; valid_until:time; source_ref:str. Optional: asset_id:str.
+
+R18 A4 -> E5 TASK energy.capacity.assess
+Required: facility_id:str; asset_id:str; required_kw:num; window_start:time; window_end:time. Completed result: capacity_state:str; available_kw:num_or_null; valid_until:time; source_ref:str.
+
+R22 W3 -> A4 EVENT water.irrigation.availability
+Required: zone_id:str; available_m3:num_or_null; window_start:time; window_end:time; quality_state:str; observed_at:time; valid_until:time.
+
+R22 A4 -> W3 TASK water.irrigation.assess
+Required: zone_id:str; required_m3:num; window_start:time; window_end:time. Completed result: zone_id:str; available_m3:num_or_null; quality_state:str; window_start:time; window_end:time; valid_until:time; source_ref:str.
+
+R25 A3 -> ED1 EVENT agriculture.harvest.summary
+Required: dataset_id:str; zone_id:str; harvest_kg:num; window_start:time; window_end:time; source_ref:str; data_kind:str.
+
+R28 A5 -> B5 TASK waste.residue.pickup
+Required: pickup_id:str; material:str; weight_kg:num; pickup_point:Point; window_start:time; window_end:time. Completed result: pickup_id:str; accepted_weight_kg:num; pickup_window_start:time; pickup_window_end:time.
+
+platform-only A4 -> platform EVENT agriculture.irrigation.recommended
+Required: farm_id:str; zone_id:str; window_start:time; window_end:time; decision_state:str; reason_code:str; input_refs:str[]. Optional: recommended_m3:num.
+
+V3 WIRE RULES
+
+- GET /health on this app -> 200 {"status":"ok","version":"3.0","time":"<ISO time>"} when ready, otherwise 503 with standard error. On Hub, POST /v1/agents once per agent at startup with {agent_id,module_id,display_name,role}, idempotent 200 {agent_id,registered:true}. POST /v1/events for every envelope -> 202 {message_id,accepted:true} means stored only. Poll GET /v1/events?since=0 scoped to agriculture -> {items:[...],next_cursor:"..."}. Persist opaque cursor only after batch processing. Webhook optional, skip it. X-API-Key on every non-health Hub call, HTTPS when hosted. Reuse a supplied incident_id when incident-linked. Only Hub issues incident IDs. No need to originate city incidents.
+- Required envelope fields are schema_version:"3.0", message_id and correlation_id (UUID v4), message_type, source_module, source_agent_id, target_module, timestamp, simulated:true, scenario_id for demos and payload object. Use one correlation_id per workflow, unique message_id per new envelope. Pairwise only: relationship_id. Events only: event_type. All task_* messages: task_id UUID v4 and payload.task_type, with request/result fields alongside task_type. Top-level status only for task_ack, task_status and agent_activity. Carry incident_id when relevant and location:Point for geographic or incident events as required. No broadcast or target_agent_id. Omit unused optional fields.
+- task_request -> task_ack accepted or rejected -> only after acceptance task_status in_progress, waiting, completed, failed or cancelled. Reverse direction for replies. Match provider, task type, task_id, correlation_id, relationship_id and incident_id if present. Reject malformed, unsolicited, conflicting or late invalid transitions. Rejected is terminal. Require complete results on completion. Require payload.reason_code on rejection/failure/cancellation. Codes: INVALID_INPUT, NO_ROUTE, STALE_DATA, SERVICE_UNAVAILABLE, CONFLICT, APPROVAL_REQUIRED, REJECTED, TIMEOUT, INSUFFICIENT_CAPACITY.
+- Persist deduplication and task outcomes. Same ID and content -> same acceptance, one effect. Changed content under same ID -> 409. Retry transient delivery errors after 2/10/30 seconds with identical message and task IDs. ACK deadline 30s for P1/P2 and 120s for P3/P4 (default P3). On timeout show waiting/timeout and reconcile before retry. New logical action -> new task_id. Use a controllable clock in tests.
+- Emit agent_activity to platform on startup and meaningful state changes with payload.action, summary, and optional counterpart_agent_id, related_message_id, task_id. Status idle, active, processing, waiting, sending, completed, error or offline. For every internal handoff send sending with counterpart_agent_id and receiving active/processing under the same correlation. Derive the UI trace from these records. No relationship_id on platform messages.
+- Validate schema, source, direction, IDs, required fields and units. Standard error {"error":{"code":"INVALID_MESSAGE","message":"...","details":{},"message_id":"..."}} omitting unavailable message_id. Handle 400 invalid, 401 missing/invalid key, 403 forbidden, 404 unknown, 409 conflict, 503 unavailable and 500 unexpected. A disabled task returns SERVICE_UNAVAILABLE locally.
+- Nonempty strings, finite nonnegative measurements, null only where num_or_null, ISO 8601 with explicit offset, window_start < window_end, observed_at <= valid_until. Reject message/observation timestamps over 5 minutes ahead of test clock. Check expiry against that clock. Point={lat,lon}, Stop={stop_id,lat,lon}, WGS84 LineString={type:"LineString",coordinates:[[lon,lat],...]} with at least two valid points. supply_state available/limited/unavailable/unknown, backup_state available/unavailable/unknown, capacity_state available/insufficient/unknown, quality_state safe/unsafe/unknown. Route mode delivery. R28 material organic only.
+
+ACCEPTANCE AND DELIVERY
+
+Expose six runnable presets with success and adverse input variants for our part of these scenarios. Fixtures set initial data and deliver external events. Use the same production logic as manual runs. Use an injectable demo clock (e.g. 2026-12-05T10:42:00+02:00) and relative validity windows. Use actual configured time in real mode. Make local GIS coordinates and partner assumptions replaceable.
+
+1. SCN-irrigation — FIX-WATER-01, ZONE-DEMO-01. Low moisture drives a 12 m³ request. Allocation falls from 20 to 8 m³. FIX-POWER-04, FAC-DEMO-04, FARM-PUMP-01 give 5 kW against 4 kW need. Expect 8 m³ recommended, OK, pending approval. Expire power and verify water_only or hold. Expire water and verify hold. Compare normal, dry and missing readings.
+2. SCN-water-road-01 — FIX-MAP-01, FARM-DEMO-01, MARKET-DEMO-01, SEG-DEMO-01. Provide two synthetic routes. Close then reopen with increasing versions, update W3 allocation, demonstrate rerouting, ignored stale update and invalidated approval. No powered approval without valid power.
+3. SCN-water-quality — unsafe or unknown W3 quality, even after a good recommendation, immediately yields hold with no recommended_m3. Show recovery on fresh safe input.
+4. SCN-harvest-market — forecast, valid delivery route, ETA and farmer review. Demonstrate NO_ROUTE and expired route. Show R25 forecast.
+5. SCN-organic-intake — request 30 kg sorted organic pickup via R28. Test acceptance within capacity, over-capacity rejection and mixed/medical rejection. A local 50 kg pickup limit can be a labelled demo assumption. The shared FIX-INTAKE-01 50 kg intake belongs to downstream Waste/Energy, outside Agriculture.
+6. SCN-city-learning — R25 aggregate only, source, kg, period and forecast label. Test invalid period, missing source and wrong label. An event has no task ACK. Never report a partner consumed an event solely because the Hub accepted it.
+
+Run meaningful automated tests for each link and agent, both branches of decisions, data changes through the pipeline, approval invalidation, version/auth/direction errors, duplicate/conflict, timeout and restart. Exercise real-mode HTTP serialization with a local fake transport. Run the app and verify the served UI and APIs over HTTP.
+
+VISUAL AND UX RELEASE CHECK
+
+Use a browser or available headless browser automation to inspect the rendered app. Backend tests alone cannot establish design quality. Keep the review focused and use actual data.
+- Check Overview at 1440×900, 1366×768 and 390×844. Also check narrow 360px reflow. Inspect the review drawer, expanded agent trace, scenario controls and a blocked state. Test a long farm name and missing measurements. Check font loading, contrast, text wrapping, hierarchy, alignment, overflow, SVG labels, tap targets, visible focus, sticky bars and console/network errors. Check that the map and interface still work without external assets.
+- Actually perform this sequence through the UI: change moisture, save and analyze, inspect the new forecast, review an eligible plan, approve, introduce unsafe water, confirm the old approval is invalidated and no approval is possible, recover with fresh data, then close a route and inspect the changed trace and map. Refresh and verify persistence. Confirm buttons have useful effects, errors offer recovery and the back path preserves context.
+- Inspect actual screenshots and refine the layout after seeing it. Fix concrete issues and recheck the affected views. Save final desktop and mobile Overview screenshots plus a representative review or trace screenshot in docs/screenshots/. Avoid producing a design report. If browser execution is genuinely unavailable after trying installed options, run the HTTP and automated checks you can, record the precise limitation, and leave a short manual visual checklist. Never invent screenshots, approvals or successful tests.
+
+Leave a short README with exact setup/start/test commands, local URL, a 3-minute demo path, assumptions and real Hub setup. Include .env.example, fixtures and CSV, OpenAPI plus JSON schemas/examples generated from the same models where practical, and exportable actual success/failure traces by R ID. Label local evidence MOCK. Mark joint tests PENDING until Management provides approved directions, credentials, shared fixtures and partners. End with a short Arabic summary of what works, how to run, tests actually passed and anything unverified. Start implementing now.

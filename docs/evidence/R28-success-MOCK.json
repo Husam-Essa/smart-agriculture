@@ -1,0 +1,353 @@
+{
+  "evidence": "MOCK",
+  "joint_tests": "PENDING",
+  "run": {
+    "alerts": [
+      "Soil moisture is 10 percentage points below the crop target."
+    ],
+    "decision_payload": {
+      "decision_state": "recommended",
+      "farm_id": "FARM-DEMO-01",
+      "input_refs": [
+        "bf1fb22e-7787-40ec-8c61-b60f40d82987",
+        "b72496cc-f1a6-4e33-9746-35d2e9aad630",
+        "33327f3b-44da-43fa-8392-c96490d8ad8b",
+        "a834bfef-bb8c-46f6-8caf-ae41950e14ee",
+        "c5b60c01-39cf-4efd-a3a0-aaa6d02c6683"
+      ],
+      "reason_code": "OK",
+      "recommended_m3": 8,
+      "window_end": "2026-12-05T11:42:02+02:00",
+      "window_start": "2026-12-05T10:42:02+02:00",
+      "zone_id": "ZONE-DEMO-01"
+    },
+    "distribution": {
+      "collection_kg": 2515,
+      "collection_note": "Inspect moisture before collection.",
+      "irrigation_state": "recommended",
+      "material": "organic",
+      "residue_kg": 30,
+      "route": {
+        "_id": "9edc72e1-a3d6-4cb0-969d-004d40abf60b",
+        "eta_s": 786,
+        "geometry": {
+          "coordinates": [
+            [
+              35.052,
+              31.555
+            ],
+            [
+              35.063,
+              31.552
+            ],
+            [
+              35.07,
+              31.554
+            ],
+            [
+              35.079,
+              31.55
+            ],
+            [
+              35.084,
+              31.545
+            ],
+            [
+              35.095,
+              31.546
+            ],
+            [
+              35.101,
+              31.54
+            ],
+            [
+              35.108,
+              31.538
+            ]
+          ],
+          "type": "LineString"
+        },
+        "road_state_version": 0,
+        "route_id": "FIX-MAP-01-primary",
+        "task_type": "transportation.route.plan",
+        "valid_until": "2026-12-05T13:42:02+02:00"
+      },
+      "route_reason": "Market route ready for farmer review.",
+      "window_end": "2026-12-18T07:00:00+02:00",
+      "window_start": "2026-12-14T07:00:00+02:00"
+    },
+    "forecast": {
+      "baseline": 2880,
+      "change_kg": -365,
+      "kg": 2515,
+      "maturity": 0.975,
+      "window_end": "2026-12-18T07:00:00+02:00",
+      "window_start": "2026-12-14T07:00:00+02:00"
+    },
+    "health": {
+      "deficit": 10.0,
+      "disease": "Low",
+      "reasons": [
+        "Soil moisture is 10 percentage points below the crop target."
+      ],
+      "reliability": 0.85,
+      "score": 30.0,
+      "severity": "Moderate"
+    },
+    "id": "86e08b4d-bd4d-42a4-aa62-607c0ca5d553",
+    "incident": null,
+    "monitor": {
+      "reading": {
+        "humidity": 58.0,
+        "moisture": 20.0,
+        "observed_at": "2026-12-05T10:42:00+02:00",
+        "rain": 0.0,
+        "temperature": 24.0
+      },
+      "reasons": [],
+      "valid": true
+    },
+    "reading_ref": "bf1fb22e-7787-40ec-8c61-b60f40d82987",
+    "reason": "Updated evidence refreshed",
+    "resource": {
+      "code": "OK",
+      "expiry": "2026-12-05T13:42:02+02:00",
+      "kw": 4.0,
+      "need": 12.0,
+      "power": 5,
+      "quality": "safe",
+      "reason": "The crop needs 12 m\u00b3. The current water allocation covers 8 m\u00b3.",
+      "recommended_m3": 8,
+      "state": "recommended",
+      "water": 8
+    },
+    "scope": "FARM-DEMO-01",
+    "steps": [
+      [
+        "Reading validated.",
+        {
+          "reading": {
+            "humidity": 58.0,
+            "moisture": 20.0,
+            "observed_at": "2026-12-05T10:42:00+02:00",
+            "rain": 0.0,
+            "temperature": 24.0
+          },
+          "reasons": [],
+          "valid": true
+        }
+      ],
+      [
+        "Moderate plant stress.",
+        {
+          "deficit": 10.0,
+          "disease": "Low",
+          "reasons": [
+            "Soil moisture is 10 percentage points below the crop target."
+          ],
+          "reliability": 0.85,
+          "score": 30.0,
+          "severity": "Moderate"
+        }
+      ],
+      [
+        "Forecast 2,515 kg.",
+        {
+          "baseline": 2880,
+          "change_kg": -365,
+          "kg": 2515,
+          "maturity": 0.975,
+          "window_end": "2026-12-18T07:00:00+02:00",
+          "window_start": "2026-12-14T07:00:00+02:00"
+        }
+      ],
+      [
+        "The crop needs 12 m\u00b3. The current water allocation covers 8 m\u00b3.",
+        {
+          "code": "OK",
+          "expiry": "2026-12-05T13:42:02+02:00",
+          "kw": 4.0,
+          "need": 12.0,
+          "power": 5,
+          "quality": "safe",
+          "reason": "The crop needs 12 m\u00b3. The current water allocation covers 8 m\u00b3.",
+          "recommended_m3": 8,
+          "state": "recommended",
+          "water": 8
+        }
+      ],
+      [
+        "Market route ready for farmer review.",
+        {
+          "collection_kg": 2515,
+          "collection_note": "Inspect moisture before collection.",
+          "irrigation_state": "recommended",
+          "material": "organic",
+          "residue_kg": 30,
+          "route": {
+            "_id": "9edc72e1-a3d6-4cb0-969d-004d40abf60b",
+            "eta_s": 786,
+            "geometry": {
+              "coordinates": [
+                [
+                  35.052,
+                  31.555
+                ],
+                [
+                  35.063,
+                  31.552
+                ],
+                [
+                  35.07,
+                  31.554
+                ],
+                [
+                  35.079,
+                  31.55
+                ],
+                [
+                  35.084,
+                  31.545
+                ],
+                [
+                  35.095,
+                  31.546
+                ],
+                [
+                  35.101,
+                  31.54
+                ],
+                [
+                  35.108,
+                  31.538
+                ]
+              ],
+              "type": "LineString"
+            },
+            "road_state_version": 0,
+            "route_id": "FIX-MAP-01-primary",
+            "task_type": "transportation.route.plan",
+            "valid_until": "2026-12-05T13:42:02+02:00"
+          },
+          "route_reason": "Market route ready for farmer review.",
+          "window_end": "2026-12-18T07:00:00+02:00",
+          "window_start": "2026-12-14T07:00:00+02:00"
+        }
+      ]
+    ],
+    "tasks": {
+      "energy.capacity.assess": "48fa4f8a-ef3c-4cc6-a8fc-8db130c1e7c3",
+      "transportation.route.plan": "3f4114ac-2fbb-44e1-8f13-6747340d1ebb",
+      "water.irrigation.assess": "20c4f08c-8da0-4cc1-a3bc-56ba0261ce4d"
+    },
+    "time": "2026-12-05T10:42:02+02:00",
+    "window": {
+      "window_end": "2026-12-05T11:42:02+02:00",
+      "window_start": "2026-12-05T10:42:02+02:00"
+    }
+  },
+  "messages": [
+    {
+      "envelope": {
+        "correlation_id": "86e08b4d-bd4d-42a4-aa62-607c0ca5d553",
+        "message_id": "73d89e7e-3531-40ae-8ac2-43a1a6a07018",
+        "message_type": "task_request",
+        "payload": {
+          "material": "organic",
+          "pickup_id": "c41ca6c3-40fc-42dd-8bfc-9371ef611694",
+          "pickup_point": {
+            "lat": 31.555,
+            "lon": 35.052
+          },
+          "task_type": "waste.residue.pickup",
+          "weight_kg": 30,
+          "window_end": "2026-12-18T07:00:00+02:00",
+          "window_start": "2026-12-14T07:00:00+02:00"
+        },
+        "relationship_id": "R28",
+        "scenario_id": "SCN-field",
+        "schema_version": "3.0",
+        "simulated": true,
+        "source_agent_id": "agriculture.harvest-distribution",
+        "source_module": "agriculture",
+        "target_module": "waste",
+        "task_id": "69bdd739-28f8-4987-8654-738134b46b1f",
+        "timestamp": "2026-12-05T10:42:02+02:00"
+      },
+      "delivery": "stored"
+    },
+    {
+      "envelope": {
+        "correlation_id": "86e08b4d-bd4d-42a4-aa62-607c0ca5d553",
+        "message_id": "df822272-d127-4546-8f47-b1018a01a2ed",
+        "message_type": "task_ack",
+        "payload": {
+          "task_type": "waste.residue.pickup"
+        },
+        "relationship_id": "R28",
+        "scenario_id": "SCN-field",
+        "schema_version": "3.0",
+        "simulated": true,
+        "source_agent_id": "waste.coordination",
+        "source_module": "waste",
+        "status": "accepted",
+        "target_module": "agriculture",
+        "task_id": "69bdd739-28f8-4987-8654-738134b46b1f",
+        "timestamp": "2026-12-05T10:42:02+02:00"
+      },
+      "delivery": "received"
+    },
+    {
+      "envelope": {
+        "correlation_id": "86e08b4d-bd4d-42a4-aa62-607c0ca5d553",
+        "message_id": "2de97481-ca32-492b-b943-dd64bdeaed27",
+        "message_type": "task_status",
+        "payload": {
+          "accepted_weight_kg": 30,
+          "pickup_id": "c41ca6c3-40fc-42dd-8bfc-9371ef611694",
+          "pickup_window_end": "2026-12-18T07:00:00+02:00",
+          "pickup_window_start": "2026-12-14T07:00:00+02:00",
+          "task_type": "waste.residue.pickup"
+        },
+        "relationship_id": "R28",
+        "scenario_id": "SCN-field",
+        "schema_version": "3.0",
+        "simulated": true,
+        "source_agent_id": "waste.coordination",
+        "source_module": "waste",
+        "status": "completed",
+        "target_module": "agriculture",
+        "task_id": "69bdd739-28f8-4987-8654-738134b46b1f",
+        "timestamp": "2026-12-05T10:42:02+02:00"
+      },
+      "delivery": "received"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "water.irrigation.assess",
+      "state": "completed",
+      "id": "20c4f08c-8da0-4cc1-a3bc-56ba0261ce4d",
+      "deadline": "2026-12-05T10:44:02+02:00"
+    },
+    {
+      "name": "energy.capacity.assess",
+      "state": "completed",
+      "id": "48fa4f8a-ef3c-4cc6-a8fc-8db130c1e7c3",
+      "deadline": "2026-12-05T10:44:02+02:00"
+    },
+    {
+      "name": "transportation.route.plan",
+      "state": "completed",
+      "id": "3f4114ac-2fbb-44e1-8f13-6747340d1ebb",
+      "deadline": "2026-12-05T10:44:02+02:00"
+    },
+    {
+      "name": "waste.residue.pickup",
+      "state": "completed",
+      "id": "69bdd739-28f8-4987-8654-738134b46b1f",
+      "deadline": "2026-12-05T10:44:02+02:00"
+    }
+  ],
+  "errors": []
+}

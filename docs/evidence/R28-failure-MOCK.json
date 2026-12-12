@@ -1,0 +1,243 @@
+{
+  "evidence": "MOCK",
+  "joint_tests": "PENDING",
+  "run": {
+    "alerts": [
+      "Soil moisture is 10 percentage points below the crop target."
+    ],
+    "decision_payload": {
+      "decision_state": "hold",
+      "farm_id": "FARM-DEMO-01",
+      "input_refs": [
+        "bf1fb22e-7787-40ec-8c61-b60f40d82987",
+        "3d7c76e5-93b0-44f3-bff8-d8342f43f885",
+        "33327f3b-44da-43fa-8392-c96490d8ad8b",
+        "d1629a57-f05a-4243-b21c-603ab6f1f2f8",
+        "e188dbab-42da-4cb2-a6b7-3e48eb3be93e"
+      ],
+      "reason_code": "QUALITY_HOLD",
+      "window_end": "2026-12-05T11:42:03+02:00",
+      "window_start": "2026-12-05T10:42:03+02:00",
+      "zone_id": "ZONE-DEMO-01"
+    },
+    "distribution": {
+      "collection_kg": 2515,
+      "collection_note": "Inspect moisture before collection.",
+      "irrigation_state": "hold",
+      "material": "organic",
+      "residue_kg": 60.0,
+      "route": null,
+      "route_reason": "NO_ROUTE",
+      "window_end": "2026-12-18T07:00:00+02:00",
+      "window_start": "2026-12-14T07:00:00+02:00"
+    },
+    "forecast": {
+      "baseline": 2880,
+      "change_kg": -365,
+      "kg": 2515,
+      "maturity": 0.975,
+      "window_end": "2026-12-18T07:00:00+02:00",
+      "window_start": "2026-12-14T07:00:00+02:00"
+    },
+    "health": {
+      "deficit": 10.0,
+      "disease": "Low",
+      "reasons": [
+        "Soil moisture is 10 percentage points below the crop target."
+      ],
+      "reliability": 0.85,
+      "score": 30.0,
+      "severity": "Moderate"
+    },
+    "id": "7c30d8b2-7bea-497d-bf41-8d3afb867065",
+    "incident": null,
+    "monitor": {
+      "reading": {
+        "humidity": 58.0,
+        "moisture": 20.0,
+        "observed_at": "2026-12-05T10:42:00+02:00",
+        "rain": 0.0,
+        "temperature": 24.0
+      },
+      "reasons": [],
+      "valid": true
+    },
+    "reading_ref": "bf1fb22e-7787-40ec-8c61-b60f40d82987",
+    "reason": "Updated dataset, quality, road, weight",
+    "resource": {
+      "code": "QUALITY_HOLD",
+      "expiry": null,
+      "kw": 4.0,
+      "need": 12.0,
+      "power": null,
+      "quality": "unsafe",
+      "reason": "Water quality is unsafe. Wait for fresh safe water evidence.",
+      "state": "hold",
+      "water": null
+    },
+    "scope": "FARM-DEMO-01",
+    "steps": [
+      [
+        "Reading validated.",
+        {
+          "reading": {
+            "humidity": 58.0,
+            "moisture": 20.0,
+            "observed_at": "2026-12-05T10:42:00+02:00",
+            "rain": 0.0,
+            "temperature": 24.0
+          },
+          "reasons": [],
+          "valid": true
+        }
+      ],
+      [
+        "Moderate plant stress.",
+        {
+          "deficit": 10.0,
+          "disease": "Low",
+          "reasons": [
+            "Soil moisture is 10 percentage points below the crop target."
+          ],
+          "reliability": 0.85,
+          "score": 30.0,
+          "severity": "Moderate"
+        }
+      ],
+      [
+        "Forecast 2,515 kg.",
+        {
+          "baseline": 2880,
+          "change_kg": -365,
+          "kg": 2515,
+          "maturity": 0.975,
+          "window_end": "2026-12-18T07:00:00+02:00",
+          "window_start": "2026-12-14T07:00:00+02:00"
+        }
+      ],
+      [
+        "Water quality is unsafe. Wait for fresh safe water evidence.",
+        {
+          "code": "QUALITY_HOLD",
+          "expiry": null,
+          "kw": 4.0,
+          "need": 12.0,
+          "power": null,
+          "quality": "unsafe",
+          "reason": "Water quality is unsafe. Wait for fresh safe water evidence.",
+          "state": "hold",
+          "water": null
+        }
+      ],
+      [
+        "NO_ROUTE",
+        {
+          "collection_kg": 2515,
+          "collection_note": "Inspect moisture before collection.",
+          "irrigation_state": "hold",
+          "material": "organic",
+          "residue_kg": 60.0,
+          "route": null,
+          "route_reason": "NO_ROUTE",
+          "window_end": "2026-12-18T07:00:00+02:00",
+          "window_start": "2026-12-14T07:00:00+02:00"
+        }
+      ]
+    ],
+    "tasks": {
+      "energy.capacity.assess": "1a63b426-2301-4d7c-8f1e-e674c1189d53",
+      "transportation.route.plan": "e40dcb86-f0e2-41ec-86bb-f45576c4236c",
+      "water.irrigation.assess": "cff1cc09-9007-43d3-ab8f-7960aa34b6fe"
+    },
+    "time": "2026-12-05T10:42:03+02:00",
+    "window": {
+      "window_end": "2026-12-05T11:42:03+02:00",
+      "window_start": "2026-12-05T10:42:03+02:00"
+    }
+  },
+  "messages": [
+    {
+      "envelope": {
+        "correlation_id": "7c30d8b2-7bea-497d-bf41-8d3afb867065",
+        "message_id": "a977e6ba-d88c-4513-9051-1761bb29a221",
+        "message_type": "task_request",
+        "payload": {
+          "material": "organic",
+          "pickup_id": "a0c187b7-b5cc-4c9c-aa94-8dd9222b0409",
+          "pickup_point": {
+            "lat": 31.555,
+            "lon": 35.052
+          },
+          "task_type": "waste.residue.pickup",
+          "weight_kg": 60.0,
+          "window_end": "2026-12-18T07:00:00+02:00",
+          "window_start": "2026-12-14T07:00:00+02:00"
+        },
+        "relationship_id": "R28",
+        "scenario_id": "SCN-field",
+        "schema_version": "3.0",
+        "simulated": true,
+        "source_agent_id": "agriculture.harvest-distribution",
+        "source_module": "agriculture",
+        "target_module": "waste",
+        "task_id": "8da31bbb-f671-4577-ab9d-5f631299a916",
+        "timestamp": "2026-12-05T10:42:03+02:00"
+      },
+      "delivery": "stored"
+    },
+    {
+      "envelope": {
+        "correlation_id": "7c30d8b2-7bea-497d-bf41-8d3afb867065",
+        "message_id": "ea240d8a-de3e-4de4-b2d7-900d41ac8835",
+        "message_type": "task_ack",
+        "payload": {
+          "reason_code": "INSUFFICIENT_CAPACITY",
+          "task_type": "waste.residue.pickup"
+        },
+        "relationship_id": "R28",
+        "scenario_id": "SCN-field",
+        "schema_version": "3.0",
+        "simulated": true,
+        "source_agent_id": "waste.coordination",
+        "source_module": "waste",
+        "status": "rejected",
+        "target_module": "agriculture",
+        "task_id": "8da31bbb-f671-4577-ab9d-5f631299a916",
+        "timestamp": "2026-12-05T10:42:03+02:00"
+      },
+      "delivery": "received"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "water.irrigation.assess",
+      "state": "completed",
+      "id": "cff1cc09-9007-43d3-ab8f-7960aa34b6fe",
+      "deadline": "2026-12-05T10:44:03+02:00"
+    },
+    {
+      "name": "energy.capacity.assess",
+      "state": "completed",
+      "id": "1a63b426-2301-4d7c-8f1e-e674c1189d53",
+      "deadline": "2026-12-05T10:44:03+02:00"
+    },
+    {
+      "name": "transportation.route.plan",
+      "state": "failed",
+      "id": "e40dcb86-f0e2-41ec-86bb-f45576c4236c",
+      "deadline": "2026-12-05T10:44:03+02:00"
+    },
+    {
+      "name": "waste.residue.pickup",
+      "state": "rejected",
+      "id": "8da31bbb-f671-4577-ab9d-5f631299a916",
+      "deadline": "2026-12-05T10:44:03+02:00"
+    }
+  ],
+  "errors": [
+    {
+      "contract": "agriculture.harvest.summary",
+      "reason": "1 validation error for ZoneForecast\nsource_ref\n  Field required [type=missing, input_value={'dataset_id': 'ZONE-7c30...'data_kind': 'forecast'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/missing"
+    }
+  ]
+}

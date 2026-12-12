@@ -1,0 +1,1086 @@
+{
+  "envelope": {
+    "$defs": {
+      "Point": {
+        "additionalProperties": false,
+        "properties": {
+          "lat": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Lon",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "title": "Point",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "3.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "message_id": {
+        "title": "Message Id",
+        "type": "string"
+      },
+      "correlation_id": {
+        "title": "Correlation Id",
+        "type": "string"
+      },
+      "message_type": {
+        "enum": [
+          "agent_activity",
+          "event",
+          "task_request",
+          "task_ack",
+          "task_status"
+        ],
+        "title": "Message Type",
+        "type": "string"
+      },
+      "source_agent_id": {
+        "minLength": 1,
+        "title": "Source Agent Id",
+        "type": "string"
+      },
+      "source_module": {
+        "minLength": 1,
+        "title": "Source Module",
+        "type": "string"
+      },
+      "target_module": {
+        "minLength": 1,
+        "title": "Target Module",
+        "type": "string"
+      },
+      "timestamp": {
+        "title": "Timestamp",
+        "type": "string"
+      },
+      "simulated": {
+        "const": true,
+        "title": "Simulated",
+        "type": "boolean"
+      },
+      "scenario_id": {
+        "pattern": "^SCN-[a-zA-Z0-9-]+$",
+        "title": "Scenario Id",
+        "type": "string"
+      },
+      "payload": {
+        "additionalProperties": true,
+        "title": "Payload",
+        "type": "object"
+      },
+      "relationship_id": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Relationship Id"
+      },
+      "event_type": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Event Type"
+      },
+      "task_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Task Id"
+      },
+      "status": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Status"
+      },
+      "priority": {
+        "anyOf": [
+          {
+            "enum": [
+              "P1",
+              "P2",
+              "P3",
+              "P4"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Priority"
+      },
+      "location": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Point"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "incident_id": {
+        "anyOf": [
+          {
+            "pattern": "^INC-\\d{8}-\\d{4}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Incident Id"
+      }
+    },
+    "required": [
+      "schema_version",
+      "message_id",
+      "correlation_id",
+      "message_type",
+      "source_agent_id",
+      "source_module",
+      "target_module",
+      "timestamp",
+      "simulated",
+      "scenario_id",
+      "payload"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "events": {
+    "water.irrigation.availability": {
+      "additionalProperties": false,
+      "properties": {
+        "zone_id": {
+          "minLength": 1,
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "available_m3": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Available M3"
+        },
+        "quality_state": {
+          "enum": [
+            "safe",
+            "unknown",
+            "unsafe"
+          ],
+          "title": "Quality State",
+          "type": "string"
+        },
+        "valid_until": {
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "window_start": {
+          "title": "Window Start",
+          "type": "string"
+        },
+        "window_end": {
+          "title": "Window End",
+          "type": "string"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "zone_id",
+        "available_m3",
+        "quality_state",
+        "valid_until",
+        "window_start",
+        "window_end",
+        "observed_at"
+      ],
+      "title": "WaterAllocation",
+      "type": "object"
+    },
+    "energy.supply.status": {
+      "additionalProperties": false,
+      "properties": {
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "supply_state": {
+          "enum": [
+            "available",
+            "limited",
+            "unavailable",
+            "unknown"
+          ],
+          "title": "Supply State",
+          "type": "string"
+        },
+        "backup_state": {
+          "enum": [
+            "available",
+            "unavailable",
+            "unknown"
+          ],
+          "title": "Backup State",
+          "type": "string"
+        },
+        "available_kw": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Available Kw"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "valid_until": {
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "asset_id": {
+          "default": null,
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "facility_id",
+        "supply_state",
+        "backup_state",
+        "available_kw",
+        "observed_at",
+        "valid_until",
+        "source_ref"
+      ],
+      "title": "EnergySupply",
+      "type": "object"
+    },
+    "transportation.road.closed": {
+      "$defs": {
+        "LineString": {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "LineString",
+              "title": "Type",
+              "type": "string"
+            },
+            "coordinates": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "minItems": 2,
+              "title": "Coordinates",
+              "type": "array"
+            }
+          },
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "title": "LineString",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "effective_from": {
+          "title": "Effective From",
+          "type": "string"
+        },
+        "road_state_version": {
+          "minimum": 0,
+          "title": "Road State Version",
+          "type": "integer"
+        },
+        "approval_ref": {
+          "minLength": 1,
+          "title": "Approval Ref",
+          "type": "string"
+        },
+        "effective_until": {
+          "title": "Effective Until",
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/LineString",
+          "default": null
+        },
+        "evidence_ref": {
+          "default": null,
+          "minLength": 1,
+          "title": "Evidence Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "segment_id",
+        "effective_from",
+        "road_state_version",
+        "approval_ref",
+        "effective_until"
+      ],
+      "title": "RoadClosure",
+      "type": "object"
+    },
+    "transportation.road.reopened": {
+      "$defs": {
+        "LineString": {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "LineString",
+              "title": "Type",
+              "type": "string"
+            },
+            "coordinates": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "minItems": 2,
+              "title": "Coordinates",
+              "type": "array"
+            }
+          },
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "title": "LineString",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "effective_from": {
+          "title": "Effective From",
+          "type": "string"
+        },
+        "road_state_version": {
+          "minimum": 0,
+          "title": "Road State Version",
+          "type": "integer"
+        },
+        "approval_ref": {
+          "minLength": 1,
+          "title": "Approval Ref",
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/LineString",
+          "default": null
+        },
+        "evidence_ref": {
+          "default": null,
+          "minLength": 1,
+          "title": "Evidence Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "segment_id",
+        "effective_from",
+        "road_state_version",
+        "approval_ref"
+      ],
+      "title": "RoadReopening",
+      "type": "object"
+    },
+    "agriculture.harvest.summary": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "minLength": 1,
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "zone_id": {
+          "minLength": 1,
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "harvest_kg": {
+          "minimum": 0,
+          "title": "Harvest Kg",
+          "type": "number"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "data_kind": {
+          "const": "forecast",
+          "title": "Data Kind",
+          "type": "string"
+        },
+        "window_start": {
+          "title": "Window Start",
+          "type": "string"
+        },
+        "window_end": {
+          "title": "Window End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "zone_id",
+        "harvest_kg",
+        "source_ref",
+        "data_kind",
+        "window_start",
+        "window_end"
+      ],
+      "title": "ZoneForecast",
+      "type": "object"
+    },
+    "agriculture.irrigation.recommended": {
+      "additionalProperties": false,
+      "properties": {
+        "farm_id": {
+          "minLength": 1,
+          "title": "Farm Id",
+          "type": "string"
+        },
+        "zone_id": {
+          "minLength": 1,
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "decision_state": {
+          "enum": [
+            "recommended",
+            "hold",
+            "water_only"
+          ],
+          "title": "Decision State",
+          "type": "string"
+        },
+        "reason_code": {
+          "minLength": 1,
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "input_refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Input Refs",
+          "type": "array"
+        },
+        "window_start": {
+          "title": "Window Start",
+          "type": "string"
+        },
+        "window_end": {
+          "title": "Window End",
+          "type": "string"
+        },
+        "recommended_m3": {
+          "default": null,
+          "minimum": 0,
+          "title": "Recommended M3",
+          "type": "number"
+        }
+      },
+      "required": [
+        "farm_id",
+        "zone_id",
+        "decision_state",
+        "reason_code",
+        "input_refs",
+        "window_start",
+        "window_end"
+      ],
+      "title": "IrrigationRecommendation",
+      "type": "object"
+    }
+  },
+  "requests": {
+    "transportation.route.plan": {
+      "$defs": {
+        "Point": {
+          "additionalProperties": false,
+          "properties": {
+            "lat": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            },
+            "lon": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          "required": [
+            "lat",
+            "lon"
+          ],
+          "title": "Point",
+          "type": "object"
+        },
+        "Stop": {
+          "additionalProperties": false,
+          "properties": {
+            "lat": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            },
+            "lon": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            },
+            "stop_id": {
+              "minLength": 1,
+              "title": "Stop Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "lat",
+            "lon",
+            "stop_id"
+          ],
+          "title": "Stop",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "task_type": {
+          "const": "transportation.route.plan",
+          "title": "Task Type",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/Point"
+        },
+        "destination": {
+          "$ref": "#/$defs/Point"
+        },
+        "mode": {
+          "const": "delivery",
+          "title": "Mode",
+          "type": "string"
+        },
+        "purpose": {
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "stops": {
+          "default": null,
+          "items": {
+            "$ref": "#/$defs/Stop"
+          },
+          "title": "Stops",
+          "type": "array"
+        },
+        "avoid_segment_ids": {
+          "default": null,
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Avoid Segment Ids",
+          "type": "array"
+        },
+        "vehicle_capacity_kg": {
+          "default": null,
+          "minimum": 0,
+          "title": "Vehicle Capacity Kg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "task_type",
+        "origin",
+        "destination",
+        "mode",
+        "purpose"
+      ],
+      "title": "DeliveryRequest",
+      "type": "object"
+    },
+    "water.irrigation.assess": {
+      "additionalProperties": false,
+      "properties": {
+        "task_type": {
+          "const": "water.irrigation.assess",
+          "title": "Task Type",
+          "type": "string"
+        },
+        "zone_id": {
+          "minLength": 1,
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "required_m3": {
+          "minimum": 0,
+          "title": "Required M3",
+          "type": "number"
+        },
+        "window_start": {
+          "title": "Window Start",
+          "type": "string"
+        },
+        "window_end": {
+          "title": "Window End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_type",
+        "zone_id",
+        "required_m3",
+        "window_start",
+        "window_end"
+      ],
+      "title": "WaterRequest",
+      "type": "object"
+    },
+    "energy.capacity.assess": {
+      "additionalProperties": false,
+      "properties": {
+        "task_type": {
+          "const": "energy.capacity.assess",
+          "title": "Task Type",
+          "type": "string"
+        },
+        "facility_id": {
+          "minLength": 1,
+          "title": "Facility Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "required_kw": {
+          "minimum": 0,
+          "title": "Required Kw",
+          "type": "number"
+        },
+        "window_start": {
+          "title": "Window Start",
+          "type": "string"
+        },
+        "window_end": {
+          "title": "Window End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_type",
+        "facility_id",
+        "asset_id",
+        "required_kw",
+        "window_start",
+        "window_end"
+      ],
+      "title": "CapacityRequest",
+      "type": "object"
+    },
+    "waste.residue.pickup": {
+      "$defs": {
+        "Point": {
+          "additionalProperties": false,
+          "properties": {
+            "lat": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            },
+            "lon": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          "required": [
+            "lat",
+            "lon"
+          ],
+          "title": "Point",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "task_type": {
+          "const": "waste.residue.pickup",
+          "title": "Task Type",
+          "type": "string"
+        },
+        "pickup_id": {
+          "minLength": 1,
+          "title": "Pickup Id",
+          "type": "string"
+        },
+        "material": {
+          "const": "organic",
+          "title": "Material",
+          "type": "string"
+        },
+        "weight_kg": {
+          "minimum": 0,
+          "title": "Weight Kg",
+          "type": "number"
+        },
+        "pickup_point": {
+          "$ref": "#/$defs/Point"
+        },
+        "window_start": {
+          "title": "Window Start",
+          "type": "string"
+        },
+        "window_end": {
+          "title": "Window End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_type",
+        "pickup_id",
+        "material",
+        "weight_kg",
+        "pickup_point",
+        "window_start",
+        "window_end"
+      ],
+      "title": "PickupRequest",
+      "type": "object"
+    }
+  },
+  "completed": {
+    "transportation.route.plan": {
+      "$defs": {
+        "LineString": {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "LineString",
+              "title": "Type",
+              "type": "string"
+            },
+            "coordinates": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "minItems": 2,
+              "title": "Coordinates",
+              "type": "array"
+            }
+          },
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "title": "LineString",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "task_type": {
+          "const": "transportation.route.plan",
+          "title": "Task Type",
+          "type": "string"
+        },
+        "route_id": {
+          "minLength": 1,
+          "title": "Route Id",
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/LineString"
+        },
+        "eta_s": {
+          "minimum": 0,
+          "title": "Eta S",
+          "type": "integer"
+        },
+        "road_state_version": {
+          "minimum": 0,
+          "title": "Road State Version",
+          "type": "integer"
+        },
+        "valid_until": {
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "ordered_stop_ids": {
+          "default": null,
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Ordered Stop Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "task_type",
+        "route_id",
+        "geometry",
+        "eta_s",
+        "road_state_version",
+        "valid_until"
+      ],
+      "title": "DeliveryResult",
+      "type": "object"
+    },
+    "water.irrigation.assess": {
+      "additionalProperties": false,
+      "properties": {
+        "task_type": {
+          "const": "water.irrigation.assess",
+          "title": "Task Type",
+          "type": "string"
+        },
+        "zone_id": {
+          "minLength": 1,
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "available_m3": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Available M3"
+        },
+        "quality_state": {
+          "enum": [
+            "safe",
+            "unknown",
+            "unsafe"
+          ],
+          "title": "Quality State",
+          "type": "string"
+        },
+        "valid_until": {
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "window_start": {
+          "title": "Window Start",
+          "type": "string"
+        },
+        "window_end": {
+          "title": "Window End",
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_type",
+        "zone_id",
+        "available_m3",
+        "quality_state",
+        "valid_until",
+        "window_start",
+        "window_end",
+        "source_ref"
+      ],
+      "title": "WaterResult",
+      "type": "object"
+    },
+    "energy.capacity.assess": {
+      "additionalProperties": false,
+      "properties": {
+        "task_type": {
+          "const": "energy.capacity.assess",
+          "title": "Task Type",
+          "type": "string"
+        },
+        "capacity_state": {
+          "enum": [
+            "available",
+            "insufficient",
+            "unknown"
+          ],
+          "title": "Capacity State",
+          "type": "string"
+        },
+        "available_kw": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Available Kw"
+        },
+        "valid_until": {
+          "title": "Valid Until",
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_type",
+        "capacity_state",
+        "available_kw",
+        "valid_until",
+        "source_ref"
+      ],
+      "title": "CapacityResult",
+      "type": "object"
+    },
+    "waste.residue.pickup": {
+      "additionalProperties": false,
+      "properties": {
+        "task_type": {
+          "const": "waste.residue.pickup",
+          "title": "Task Type",
+          "type": "string"
+        },
+        "pickup_id": {
+          "minLength": 1,
+          "title": "Pickup Id",
+          "type": "string"
+        },
+        "accepted_weight_kg": {
+          "minimum": 0,
+          "title": "Accepted Weight Kg",
+          "type": "number"
+        },
+        "pickup_window_start": {
+          "title": "Pickup Window Start",
+          "type": "string"
+        },
+        "pickup_window_end": {
+          "title": "Pickup Window End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_type",
+        "pickup_id",
+        "accepted_weight_kg",
+        "pickup_window_start",
+        "pickup_window_end"
+      ],
+      "title": "PickupResult",
+      "type": "object"
+    }
+  }
+}

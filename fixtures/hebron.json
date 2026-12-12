@@ -1,0 +1,12 @@
+{
+  "market": {"id":"MARKET-DEMO-01","name":"Hebron market","lat":31.538,"lon":35.108},
+  "farms": [
+    {"id":"FARM-DEMO-01","name":"Halhul terraces","short":"Halhul","locality":"Halhul, Hebron","crop":"Olives","area":1.2,"baseline":2400,"planted":"2026-03-11","days":276,"target":30,"lat":31.555,"lon":35.052,"zone":"ZONE-DEMO-01","facility":"FAC-DEMO-04","asset":"FARM-PUMP-01","moisture":20},
+    {"id":"FARM-DEMO-02","name":"Beit Ummar orchard","short":"Beit Ummar","locality":"Beit Ummar, Hebron","crop":"Apples","area":0.9,"baseline":3600,"planted":"2026-04-03","days":251,"target":34,"lat":31.574,"lon":35.083,"zone":"ZONE-DEMO-02","facility":"FAC-DEMO-05","asset":"FARM-PUMP-02","moisture":35},
+    {"id":"FARM-DEMO-03","name":"Beit Kahil community vineyard","short":"Beit Kahil","locality":"Beit Kahil, Hebron","crop":"Grapes","area":1.6,"baseline":3100,"planted":"2026-04-11","days":246,"target":32,"lat":31.529,"lon":35.043,"zone":"ZONE-DEMO-03","facility":"FAC-DEMO-06","asset":"FARM-PUMP-03","moisture":25}
+  ],
+  "primary":[[35.063,31.552],[35.070,31.554],[35.079,31.550],[35.084,31.545],[35.095,31.546],[35.101,31.540]],
+  "alternate":[[35.056,31.545],[35.059,31.539],[35.074,31.536],[35.084,31.532],[35.095,31.534]],
+  "segments":["SEG-DEMO-01","SEG-DEMO-02"],
+  "pickup_limit_kg":50
+}
