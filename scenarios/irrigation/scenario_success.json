@@ -1,0 +1,34 @@
+{
+  "schema_version": "1",
+  "scenario_id": "SCN-irrigation",
+  "simulation_time": "2026-12-05T10:42:00+02:00",
+  "farm_id": "FARM-DEMO-01",
+  "reading": {
+    "moisture": 20,
+    "temperature": 24,
+    "humidity": 58,
+    "rain": 0,
+    "observed_at": "2026-12-05T10:30:00+02:00"
+  },
+  "water": {
+    "fixture_id": "FIX-WATER-01",
+    "zone_id": "ZONE-DEMO-01",
+    "quality_state": "safe",
+    "available_m3": 8,
+    "observed_at": "2026-12-05T10:30:00+02:00",
+    "window_start": "2026-12-05T10:40:00+02:00",
+    "window_end": "2026-12-05T11:50:00+02:00",
+    "valid_until": "2026-12-05T11:00:00+02:00"
+  },
+  "power": {
+    "fixture_id": "FIX-POWER-04",
+    "facility_id": "FAC-DEMO-04",
+    "asset_id": "FARM-PUMP-01",
+    "supply_state": "available",
+    "backup_state": "unknown",
+    "available_kw": 5,
+    "observed_at": "2026-12-05T10:30:00+02:00",
+    "valid_until": "2026-12-05T11:00:00+02:00",
+    "capacity_kw": 5
+  }
+}

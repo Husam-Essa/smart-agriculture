@@ -14,6 +14,7 @@ from starlette.exceptions import HTTPException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from agriculture.engine import Engine, ROOT, GIS, PRESETS, DEFAULTS, fallback_settings
 from agriculture.agents import Reading
+from agriculture.playback import IrrigationPlayback
 from agriculture.wire import *
 
 class Changes(BaseModel):
@@ -95,7 +96,11 @@ def make_app(database=None,settings=None,clock=None,transport=None):
     @api.get("/api/fields/{scope}")
     def field(scope:str):
         en=engine()
-        with en.atomic():return en.view(en.field(scope))
+        with en.atomic():
+            s=en.field(scope)
+            if s.get("playback"):en._playback_time=instant(s["playback"]["simulation_time"])
+            try:return en.view(s)
+            finally:en._playback_time=None
     @api.get("/api/fields/{scope}/alerts")
     def alerts(scope:str):
         v=field(scope);return (v["run"] or {}).get("alerts",[])
@@ -103,7 +108,7 @@ def make_app(database=None,settings=None,clock=None,transport=None):
     def update(scope:str,reading:Reading):
         en=engine()
         with en.atomic():
-            s=en.field(scope);en.advance();en.reading(s,reading.model_dump());en.run(s,"Field readings changed");return en.view(s)
+            s=en.field(scope);en.advance();s.pop("playback",None);en.reading(s,reading.model_dump());en.run(s,"Field readings changed");return en.view(s)
     @api.post("/api/fields/{scope}/import")
     def import_csv(scope:str,p:CSVInput):
         en=engine()
@@ -125,9 +130,14 @@ def make_app(database=None,settings=None,clock=None,transport=None):
     def review(scope:str,action:Literal["irrigation","delivery","pickup"],p:ReviewInput):
         en=engine()
         with en.atomic():
-            s=en.field(scope);en.refresh(s)
-        with en.atomic():
-            s=en.field(scope);en.review(s,action,p.version,p.decision);return en.view(s)
+            s=en.field(scope)
+            if s.get("playback"):en._playback_time=instant(s["playback"]["simulation_time"])
+            try:
+                en.refresh(s)
+                en.review(s,action,p.version,p.decision)
+                return en.view(s)
+            finally:
+                en._playback_time=None
     @api.get("/api/fields/{scope}/plans/{action}/history")
     def history(scope:str,action:str):
         en=engine()
@@ -181,6 +191,27 @@ def make_app(database=None,settings=None,clock=None,transport=None):
             corr=en.inject(s);en.run(s,"Demo fixtures reset",corr);return en.view(s)
     @api.get("/api/contracts")
     def schemas():return {"envelope":Envelope.model_json_schema(),"events":{n:m.model_json_schema() for n,m in EVENTS.items()},"requests":{n:m.model_json_schema() for n,m in REQUESTS.items()},"completed":{n:m.model_json_schema() for n,m in RESULTS.items()}}
+    @api.get("/api/reviewer-files/{case}")
+    def reviewer_file(case:Literal["scenario_success.json","scenario_unavailable.json"]):
+        return FileResponse(ROOT/"scenarios"/"irrigation"/case,media_type="application/json",filename=case)
+    @api.post("/api/irrigation/validate")
+    def validate_playback(candidate:IrrigationPlayback):
+        if engine().hub.mode!="mock":raise Problem("Reviewer playback requires Mock Hub mode.",403,"FORBIDDEN")
+        return candidate.model_dump(mode="json")
+    @api.post("/api/irrigation/run")
+    def run_playback(candidate:IrrigationPlayback):
+        en=engine()
+        with en.atomic():
+            return en.playback(candidate.model_dump(mode="json"))
+    @api.post("/api/irrigation/reset")
+    def reset_playback():
+        en=engine()
+        if en.hub.mode!="mock":raise Problem("Reviewer playback requires Mock Hub mode.",403,"FORBIDDEN")
+        with en.atomic():
+            baseline=json.loads((ROOT/"scenarios"/"irrigation"/"scenario_success.json").read_text(encoding="utf-8"))
+            farm=next(f for f in GIS["farms"] if f["id"]==baseline["farm_id"])
+            s=en.new_field("review-"+uid(),farm,"SCN-irrigation",False)
+            return {"baseline":baseline,"field":en.view(s)}
     @api.get("/")
     def index():return FileResponse(ROOT/"web/index.html")
     api.mount("/assets",StaticFiles(directory=ROOT/"web",check_dir=False),name="assets")

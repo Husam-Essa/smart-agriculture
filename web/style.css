@@ -5,3 +5,9 @@
 @media(prefers-reduced-motion:no-preference){button,a{transition:background .16s,color .16s}}
 
 @media(max-width:700px){.marker text{font-size:23px}.marker circle:first-child{r:42px}.map-head p{font-size:10px}}
+.scenario-picker{max-width:340px;margin:0 0 20px}
+#irrigation-form .form-grid label:has(input[name$="time"]),#irrigation-form .form-grid label:has(input[name$="expiry"]),#irrigation-form .form-grid label:has(input[name$="observed"]),#irrigation-form .form-grid label:has(input[name$="start"]),#irrigation-form .form-grid label:has(input[name$="end"]){grid-column:span 2}
+#irrigation-form input{min-width:0}
+#manual-mode[aria-pressed="true"],#file-mode[aria-pressed="true"]{border-color:var(--blue);background:#edf5fc;color:var(--navy)}
+#file-picker[hidden]{display:none}
+@media(max-width:700px){#irrigation-form .form-grid{grid-template-columns:1fr 1fr}#irrigation-form .form-grid label:has(input[name$="time"]),#irrigation-form .form-grid label:has(input[name$="expiry"]),#irrigation-form .form-grid label:has(input[name$="observed"]),#irrigation-form .form-grid label:has(input[name$="start"]),#irrigation-form .form-grid label:has(input[name$="end"]){grid-column:span 2}.review-fact{display:block}.review-fact span{display:block;overflow-wrap:anywhere}.scenario-picker{max-width:none}}

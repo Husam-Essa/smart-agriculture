@@ -65,7 +65,9 @@ def resources(farm:dict, plant:dict, forecast:dict, reading:dict, water:dict, po
     if not water or not assessment: return dict(out,reason="Water evidence is missing. Refresh the allocation and assessment.")
     for w in [water,assessment]:
         if w.get("quality_state")!="safe": return dict(out,code="QUALITY_HOLD",reason="Water quality is "+w.get("quality_state","unknown")+". Wait for fresh safe water evidence.")
-        if w.get("available_m3") is None or w.get("zone_id")!=farm["zone"] or not fresh(w) or not covers(w): return dict(out,reason="Water allocation is unknown, expired or outside the requested window.")
+        if w.get("valid_until") and not fresh(w):
+            return dict(out,reason="Water allocation expired at "+instant(w["valid_until"]).strftime("%H:%M")+"; simulation time is "+now.strftime("%H:%M")+". Refresh water evidence.")
+        if w.get("available_m3") is None or w.get("zone_id")!=farm["zone"] or not covers(w): return dict(out,reason="Water allocation is unknown or outside the requested window.")
     m3=min(w["available_m3"] for w in (water,assessment));out.update(water=m3,recommended_m3=min(m3,req["need"]))
     expires=[w[key] for w in (water,assessment) for key in ("valid_until","window_end")]
     out.update(state="water_only",code="INSUFFICIENT_CAPACITY",expiry=min(expires,key=instant))

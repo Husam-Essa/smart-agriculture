@@ -6,4 +6,6 @@ __pycache__/
 .review/
 *.pyc
 tests/__pycache__/
+handover-evidence/
+tests/invalid-reviewer.json
 

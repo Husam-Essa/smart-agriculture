@@ -55,6 +55,7 @@ class Engine:
                     self.new_field(f["id"],f,"SCN-field",self.fixed)
     def now(self):
         if self.clock_override:return self.clock_override()
+        if getattr(self,"_playback_time",None):return self._playback_time
         return self.demo_time if self.fixed else datetime.now(timezone.utc)
     def advance(self):
         if self.fixed:
@@ -142,7 +143,8 @@ class Engine:
             return {k:w[k] for k in ("zone_id","quality_state","available_m3","window_start","window_end","valid_until")}|dict(source_ref=w["_id"]),None
         if name==CAP:
             kw=fx["capacity"]
-            return dict(capacity_state="unknown" if kw is None else "available" if kw>=q["required_kw"] else "insufficient",available_kw=kw,source_ref="FIX-POWER-04:capacity",valid_until=until),None
+            valid_until=s["power"].get("valid_until",until) if s.get("playback") else until
+            return dict(capacity_state="unknown" if kw is None else "available" if kw>=q["required_kw"] else "insufficient",available_kw=kw,source_ref="FIX-POWER-04:capacity",valid_until=valid_until),None
         if name==ROUTE:
             paths=[(k,seg) for k,seg in zip(("primary","alternate"),GIS["segments"]) if seg not in q["avoid_segment_ids"]]
             if not paths:return None,"NO_ROUTE"
@@ -177,6 +179,7 @@ class Engine:
         r=s.get("reading",dict(moisture=None,temperature=None,humidity=None,rain=None,observed_at=now.isoformat()))
         sample=agents.monitor(f,r,now);plant=agents.health(f,sample);forecast=agents.predict(f,plant,now)
         run=dict(id=corr,scope=s["scope"],reason=reason,time=now.isoformat(),incident=incident,monitor=sample,health=plant,forecast=forecast,tasks={},reading_ref=s.get("reading_ref"),alerts=plant["reasons"],steps=[])
+        if s.get("playback"):run["submitted"]=s["playback"]
         def hand(src,dst,summary):
             self.activity(s["scope"],corr,s["scenario"],src,"sending",summary,counterpart_agent_id=dst)
             self.activity(s["scope"],corr,s["scenario"],dst,"processing",summary,counterpart_agent_id=src)
@@ -296,4 +299,29 @@ class Engine:
         self.refresh(s);run=self.current(s)
         readings=[json.loads(r[0]) for r in self.db.execute("SELECT body FROM samples WHERE scope=? ORDER BY rowid DESC LIMIT 12",(s["scope"],))]
         return dict(field=s,run=run,history=readings[::-1],mode=self.hub.mode,now=self.now().isoformat(),hub_error=self.hub.problem,farms=GIS["farms"],market=GIS["market"],roads=self.active_roads(s),presets=PRESETS)
+
+    def playback(self,model):
+        """One normalized runner for browser file and manual inputs."""
+        from .playback import IrrigationPlayback
+        candidate=IrrigationPlayback.model_validate(model)
+        if not self.fixed:raise Problem("Reviewer playback requires Mock Hub mode.",403,"FORBIDDEN")
+        self._playback_time=instant(candidate.simulation_time)
+        try:
+            f=next(f for f in GIS["farms"] if f["id"]==candidate.farm_id)
+            s=self.new_field("review-"+uid(),f,candidate.scenario_id,False)
+            s["playback"]=candidate.model_dump(mode="json")
+            s["fixtures"]["capacity"]=candidate.power.capacity_kw
+            self.reading(s,candidate.reading.model_dump())
+            corr=uid()
+            water=candidate.water.model_dump(exclude={"fixture_id"})
+            power=candidate.power.model_dump(exclude={"fixture_id","capacity_kw"})
+            power["source_ref"]=candidate.power.fixture_id
+            for name,p in ((WATER,water),(POWER,power)):
+                m=self.hub.envelope(s["scope"],corr,s["scenario"],name,"event",p,location=dict(lat=f["lat"],lon=f["lon"]))
+                self.hub.record(m,s["scope"],incoming=True)
+                self.apply_event(s,m)
+            self.run(s,"Reviewer irrigation playback",corr)
+            return self.view(s)
+        finally:
+            self._playback_time=None
 
