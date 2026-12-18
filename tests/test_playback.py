@@ -1,4 +1,5 @@
 import json
+import pytest
 from copy import deepcopy
 from pathlib import Path
 from fastapi.testclient import TestClient
@@ -61,3 +62,22 @@ def test_review_and_expiry():
         assert response.status_code==200,response.text
         expired=c.post("/api/irrigation/run",json=load("scenario_unavailable.json")).json()
         assert c.post(f"/api/fields/{expired['field']['scope']}/plans/irrigation",json={"version":1,"decision":"approved"}).status_code==409
+
+@pytest.mark.parametrize("preset,adverse,check",[
+    ("SCN-irrigation",{"water_expired":True},lambda d:d["run"]["resource"]["state"]=="hold"),
+    ("SCN-water-road-01",{"road":"all"},lambda d:d["run"]["distribution"]["route"] is None),
+    ("SCN-water-quality",{"quality":"unsafe"},lambda d:d["run"]["resource"]["state"]=="hold"),
+    ("SCN-harvest-market",{"route_expired":True},lambda d:d["run"]["distribution"]["route"] is None),
+    ("SCN-organic-intake",{"material":"medical"},lambda d:d["field"]["plans"]["pickup"]["status"]=="blocked"),
+    ("SCN-city-learning",{"dataset":"source"},lambda d:d["run"]["forecast"]["kg"] is not None),
+])
+def test_six_scenarios_typical_and_adverse(preset,adverse,check):
+    with TestClient(make_app(":memory:",{})) as c:
+        typical=c.post("/api/fields/FARM-DEMO-01/scenarios",json={"preset":preset,"fixtures":{},"moisture":20})
+        assert typical.status_code==200,typical.text
+        actual=c.post("/api/fields/FARM-DEMO-01/scenarios",json={"preset":preset,"fixtures":adverse,"moisture":20})
+        assert actual.status_code==200,actual.text
+        assert check(actual.json())
+        if preset=="SCN-city-learning":
+            trace=c.get("/api/runs/"+actual.json()["run"]["id"]+"/trace").json()
+            assert any(e["contract"]=="agriculture.harvest.summary" for e in trace["errors"])
