@@ -21,6 +21,6 @@ with TestClient(make_app(":memory:",{})) as client:
                     file=name,clock=candidate["simulation_time"],water_expiry=candidate["water"]["valid_until"],
                     expected=("recommended, OK, 8 m³" if name=="scenario_success.json" else "hold, STALE_DATA, omitted amount"),
                     actual=decision,agent_actions=[s[0] for s in view["run"]["steps"]],
-                    reset_scope=reset.json()["field"]["scope"],trace=trace,test_status="PASS")
+                    reset_scope=reset.json()["field"]["field"]["scope"],trace=trace,test_status="PASS")
         (out/(name.removesuffix(".json")+"-"+sha[:12]+".json")).write_text(json.dumps(record,indent=2,ensure_ascii=False),encoding="utf-8")
 print(f"Saved local MOCK evidence for {sha}")
